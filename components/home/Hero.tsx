@@ -16,11 +16,18 @@ function FeatureCard({ product }: { product: Product }) {
         className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-magenta/20 blur-2xl transition group-hover:bg-magenta/35"
       />
       <div className="relative flex min-w-0 flex-1 flex-col">
-        {product.badge && (
-          <span className="self-start rounded-full border border-magenta/40 bg-magenta/20 px-3 py-1 text-xs font-semibold tracking-wide text-pink-200">
-            {product.badge}
-          </span>
-        )}
+        <div className="flex items-center justify-between gap-3">
+          {product.badge && (
+            <span className="rounded-full border border-magenta/40 bg-magenta/20 px-3 py-1 text-xs font-semibold tracking-wide text-pink-200">
+              {product.badge}
+            </span>
+          )}
+          {product.price && (
+            <span className="font-display text-sm font-semibold text-pink-200">
+              {product.price}
+            </span>
+          )}
+        </div>
         <h2 id={titleId} className="mt-3 font-display text-2xl font-bold leading-tight text-white sm:text-3xl">
           {product.name}
         </h2>

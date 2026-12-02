@@ -62,7 +62,14 @@ export default function BasketDrawer() {
                 <li key={key} className="flex gap-4 rounded-2xl border border-line bg-surface p-3">
                   <ProductImage product={product} sizes="64px" className="w-16 shrink-0" />
                   <div className="min-w-0 flex-1">
-                    <p className="font-medium leading-snug">{product.name}</p>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <p className="font-medium leading-snug">{product.name}</p>
+                      {product.price && (
+                        <span className="shrink-0 text-xs font-semibold text-magenta">
+                          {product.price}
+                        </span>
+                      )}
+                    </div>
                     {item.option && <p className="text-xs text-muted">{item.option}</p>}
                     <div className="mt-2 flex items-center gap-1.5">
                       <button

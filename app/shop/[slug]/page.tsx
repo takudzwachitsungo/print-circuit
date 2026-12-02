@@ -73,6 +73,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <h1 className="mt-2 font-display text-4xl font-medium tracking-tight text-primary sm:text-5xl">
             {product.name}
           </h1>
+          <p className="mt-3 font-display text-2xl font-semibold text-magenta">
+            {product.price ?? "Quote on request"}
+          </p>
           <p className="mt-4 text-lg text-muted">{product.blurb}</p>
 
           <ProductConfigurator product={product} />
