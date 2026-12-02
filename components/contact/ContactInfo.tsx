@@ -8,49 +8,34 @@ const MAP_SRC =
 
 export default function ContactInfo() {
   return (
-    <aside aria-label="Our contact details" className="space-y-6 rounded-3xl bg-tint-butter p-8">
+    <aside
+      aria-label="Our studio hours and map"
+      className="space-y-6 rounded-3xl border border-line bg-surface p-6 sm:p-8"
+    >
       <div>
-        <h2 className="font-display text-xl font-medium text-primary">
-          Visit or call us
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-magenta">
+          Direct Chat
+        </p>
+        <h2 className="mt-2 font-display text-xl font-semibold text-primary">
+          Need a faster reply?
         </h2>
-        <address className="mt-4 space-y-2 not-italic text-primary/75">
-          <p>{SITE.address}</p>
-          {SITE.phones.map((phone) => (
-            <p key={phone}>
-              <a
-                href={`tel:${phone.replace(/\s+/g, "")}`}
-                className="hover:text-primary"
-              >
-                {phone}
-              </a>
-            </p>
-          ))}
-          <p>
-            <a href={`mailto:${SITE.email}`} className="hover:text-primary">
-              {SITE.email}
-            </a>
-          </p>
-          <p>
-            
-            <a href={`mailto:${SITE.careersEmail}`} className="hover:text-primary">
-              {SITE.careersEmail}
-            </a>
-          </p>
-        </address>
-        <ButtonLink href={SITE.whatsapp} variant="whatsapp" external className="mt-4">
+        <p className="mt-2 text-sm text-muted">
+          Message our studio team directly on WhatsApp for quick quotes and artwork checks.
+        </p>
+        <ButtonLink href={SITE.whatsapp} variant="whatsapp" external className="mt-4 w-full sm:w-auto">
           Chat on WhatsApp
         </ButtonLink>
       </div>
 
-      <div>
-        <h3 className="text-xs font-medium uppercase tracking-[0.2em] text-primary/60">
+      <div className="border-t border-line pt-6">
+        <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">
           Opening hours
         </h3>
-        <dl className="mt-3 space-y-1 text-sm">
+        <dl className="mt-3 space-y-2 text-sm">
           {SITE.hours.map((h) => (
             <div key={h.days} className="flex justify-between gap-6">
-              <dt className="text-primary/70">{h.days}</dt>
-              <dd className="text-primary">{h.time}</dd>
+              <dt className="text-muted">{h.days}</dt>
+              <dd className="font-medium text-primary">{h.time}</dd>
             </div>
           ))}
         </dl>
