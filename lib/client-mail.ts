@@ -25,7 +25,7 @@ export async function sendViaEmailJs(payload: EmailJsPayload): Promise<boolean> 
   await emailjs.send(
     EMAILJS_SERVICE_ID,
     EMAILJS_TEMPLATE_ID,
-    { ...payload },
+    { ...payload, to_email: SITE.email },
     { publicKey: EMAILJS_PUBLIC_KEY },
   );
   return true;

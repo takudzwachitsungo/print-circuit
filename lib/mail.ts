@@ -13,6 +13,25 @@ export interface MailDeliveryResult {
   provider: "smtp" | "resend" | "none";
 }
 
+function isGmailAddress(value?: string): boolean {
+  return Boolean(value && /@gmail\.com\b/i.test(value));
+}
+
+export function resolveSalesRecipient(): string {
+  return SITE.email;
+}
+
+function resolveFromAddress(configuredFrom?: string, fallbackAddress?: string): string | undefined {
+  const trimmed = configuredFrom?.trim();
+  if (trimmed && !isGmailAddress(trimmed)) {
+    return trimmed;
+  }
+  if (fallbackAddress && !isGmailAddress(fallbackAddress)) {
+    return `"${SITE.name} Website" <${fallbackAddress}>`;
+  }
+  return undefined;
+}
+
 function escapeHtml(value: string): string {
   return value
     .replace(/&/g, "&amp;")
@@ -22,7 +41,11 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
-export function formatMailHtml(title: string, fields: Array<[string, string]>, message: string): string {
+export function formatMailHtml(
+  title: string,
+  fields: Array<[string, string]>,
+  message: string,
+): string {
   const rows = fields
     .map(
       ([label, value]) =>
@@ -68,10 +91,10 @@ async function sendViaResend(
 }
 
 /**
- * Sends mail to QUOTE_TO (defaulting to sales@printcircuit.co.zw) through SMTP
- * or Resend when credentials are configured in environment variables.
- * Returns { delivered: false, provider: "none" } in local/CI environments when
- * no server mail credentials are set.
+ * Always sends form mail strictly to sales@printcircuit.co.zw (never to any
+ * legacy Gmail override) via Zoho/domain SMTP or Resend when configured.
+ * Returns { delivered: false, provider: "none" } when unconfigured or when only
+ * deprecated Gmail credentials remain in the environment.
  */
 export async function sendMailToSales(mail: OutboundMail): Promise<MailDeliveryResult> {
   const {
@@ -80,27 +103,33 @@ export async function sendMailToSales(mail: OutboundMail): Promise<MailDeliveryR
     SMTP_USER,
     SMTP_PASS,
     RESEND_API_KEY,
-    QUOTE_TO,
     QUOTE_FROM,
   } = process.env;
 
-  const to = QUOTE_TO?.trim() || SITE.email;
+  const to = resolveSalesRecipient();
+  const smtpUser = SMTP_USER?.trim();
+  const smtpPass = SMTP_PASS?.trim();
+  const smtpHost = SMTP_HOST?.trim();
 
-  if (SMTP_HOST?.trim() && SMTP_USER?.trim() && SMTP_PASS?.trim()) {
+  if (smtpUser && isGmailAddress(smtpUser)) {
+    console.warn(
+      "[mail] Ignoring Gmail SMTP_USER; configure sales@printcircuit.co.zw SMTP or RESEND_API_KEY.",
+    );
+  } else if (smtpHost && smtpUser && smtpPass) {
     // `|| 587` (not `?? 587`) so a blank SMTP_PORT="" falls back to 587, not 0.
     const port = Number(SMTP_PORT) || 587;
     const transport = nodemailer.createTransport({
-      host: SMTP_HOST.trim(),
+      host: smtpHost,
       port,
       secure: port === 465,
-      auth: { user: SMTP_USER.trim(), pass: SMTP_PASS.trim() },
+      auth: { user: smtpUser, pass: smtpPass },
       connectionTimeout: 10_000,
       greetingTimeout: 10_000,
       socketTimeout: 15_000,
     });
 
     await transport.sendMail({
-      from: QUOTE_FROM?.trim() || `"${SITE.name} Website" <${SMTP_USER.trim()}>`,
+      from: resolveFromAddress(QUOTE_FROM, smtpUser),
       to,
       replyTo: mail.replyTo,
       subject: mail.subject,
@@ -112,12 +141,13 @@ export async function sendMailToSales(mail: OutboundMail): Promise<MailDeliveryR
   }
 
   if (RESEND_API_KEY?.trim()) {
-    const from = QUOTE_FROM?.trim() || `"${SITE.name} Website" <onboarding@resend.dev>`;
+    const from =
+      resolveFromAddress(QUOTE_FROM) || `"${SITE.name} Website" <onboarding@resend.dev>`;
     await sendViaResend(RESEND_API_KEY.trim(), to, from, mail);
     return { delivered: true, provider: "resend" };
   }
 
-  console.info("[mail] SMTP/Resend not configured; submission logged for:", to, {
+  console.info("[mail] Active SMTP/Resend not configured; submission deferred for:", to, {
     subject: mail.subject,
     replyTo: mail.replyTo,
   });
