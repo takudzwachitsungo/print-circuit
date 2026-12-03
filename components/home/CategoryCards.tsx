@@ -26,7 +26,7 @@ export default function CategoryCards() {
             <li key={s.slug} className="w-44 shrink-0 snap-start sm:w-auto">
               <Link
                 href={`/shop?cat=${s.slug}`}
-                className="flex h-full flex-col items-center rounded-2xl border border-line bg-surface p-6 text-center transition-colors hover:border-primary"
+                className="flex h-full flex-col items-center rounded-2xl border border-line bg-white p-6 text-center shadow-2xs transition-all hover:-translate-y-0.5 hover:border-magenta/50 hover:shadow-md"
               >
                 <span className={`grid h-14 w-14 place-items-center rounded-full text-primary ${TINTS[i % TINTS.length]}`}>
                   <Icon className="h-6 w-6" />
