@@ -1,4 +1,4 @@
-import { sendMailToSales } from "@/lib/mail";
+import { formatMailHtml, sendMailToSales } from "@/lib/mail";
 import { validateContactMessage, type ContactMessageResponse } from "@/lib/contact";
 
 export async function POST(request: Request): Promise<Response> {
@@ -18,8 +18,9 @@ export async function POST(request: Request): Promise<Response> {
 
   const { name, email, subject, message } = result.data;
 
+  let delivered = false;
   try {
-    await sendMailToSales({
+    const mailResult = await sendMailToSales({
       replyTo: email,
       subject: `Website message: ${subject} — ${name}`,
       text: [
@@ -29,7 +30,17 @@ export async function POST(request: Request): Promise<Response> {
         "",
         message,
       ].join("\n"),
+      html: formatMailHtml(
+        "New website message",
+        [
+          ["Name", name],
+          ["Email", email],
+          ["Subject", subject],
+        ],
+        message,
+      ),
     });
+    delivered = mailResult.delivered;
   } catch (err) {
     console.error("[contact] delivery failed:", err);
     const res: ContactMessageResponse = {
@@ -40,5 +51,11 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const res: ContactMessageResponse = { ok: true };
-  return Response.json(res, { status: 200 });
+  return Response.json(res, {
+    status: 200,
+    headers: {
+      "Cache-Control": "no-store",
+      "X-Mail-Delivered": delivered ? "true" : "false",
+    },
+  });
 }

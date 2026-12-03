@@ -10,6 +10,7 @@ test("contact API accepts a valid message", async ({ request }) => {
     },
   });
   expect(res.status()).toBe(200);
+  expect(res.headers()["x-mail-delivered"]).toMatch(/^(true|false)$/);
   expect(await res.json()).toEqual({ ok: true });
 });
 

@@ -3,31 +3,11 @@
 import { useState } from "react";
 import { SITE } from "@/lib/site";
 import { shouldUseFallback } from "@/lib/quote";
-import type { ContactMessageRequest } from "@/lib/contact";
-
-const EMAILJS = {
-  serviceId: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
-  templateId: process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
-  publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
-};
-
-async function sendViaEmailJs(data: ContactMessageRequest): Promise<boolean> {
-  if (!EMAILJS.serviceId || !EMAILJS.templateId || !EMAILJS.publicKey) return false;
-  const emailjs = (await import("@emailjs/browser")).default;
-  await emailjs.send(
-    EMAILJS.serviceId,
-    EMAILJS.templateId,
-    {
-      service: data.subject,
-      name: data.name,
-      email: data.email,
-      phone: "N/A",
-      details: `Subject: ${data.subject}\n\n${data.message}`,
-    },
-    { publicKey: EMAILJS.publicKey },
-  );
-  return true;
-}
+import { CONTACT_LIMITS, type ContactMessageRequest } from "@/lib/contact";
+import {
+  buildSalesMailtoUrl,
+  relaySubmission,
+} from "@/lib/client-mail";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -47,6 +27,30 @@ export default function ContactMessageForm() {
   const set = (k: keyof ContactMessageRequest, v: string) =>
     setForm((prev) => ({ ...prev, [k]: v }));
 
+  const mailtoHref = buildSalesMailtoUrl(
+    form.subject || "Website inquiry",
+    `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`,
+  );
+
+  const tryClientRelays = (data: ContactMessageRequest) =>
+    relaySubmission({
+      emailJs: {
+        service: data.subject,
+        name: data.name,
+        email: data.email,
+        phone: "N/A",
+        details: `Subject: ${data.subject}\n\n${data.message}`,
+      },
+      formSubmit: {
+        name: data.name,
+        email: data.email,
+        _replyto: data.email,
+        subject: data.subject,
+        _subject: `Website message: ${data.subject} — ${data.name}`,
+        message: data.message,
+      },
+    });
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus("submitting");
@@ -63,19 +67,28 @@ export default function ContactMessageForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
-      if (res.ok) return succeed();
-      if (shouldUseFallback(res.status) && (await sendViaEmailJs(form).catch(() => false))) {
+
+      const deliveredHeader = res.headers.get("X-Mail-Delivered");
+      if (res.ok && deliveredHeader !== "false") {
         return succeed();
       }
+
+      if (res.ok || shouldUseFallback(res.status)) {
+        const relay = await tryClientRelays(form);
+        if (relay.sent) return succeed();
+        setStatus("error");
+        setError(relay.reason || "Something went wrong.");
+        return;
+      }
+
       const body = await res.json().catch(() => ({}));
       setStatus("error");
       setError(typeof body.error === "string" ? body.error : "Something went wrong.");
     } catch {
-      if (shouldUseFallback(null) && (await sendViaEmailJs(form).catch(() => false))) {
-        return succeed();
-      }
+      const relay = await tryClientRelays(form);
+      if (relay.sent) return succeed();
       setStatus("error");
-      setError("We couldn't reach the server.");
+      setError(relay.reason || "We couldn't reach the server.");
     }
   }
 
@@ -100,7 +113,7 @@ export default function ContactMessageForm() {
             Message sent — thank you.
           </p>
           <p className="mt-2 text-sm text-muted">
-            Your message has been routed to our sales desk and we&rsquo;ll reply shortly.
+            Your message has been delivered to {SITE.email} and our team will reply shortly.
           </p>
           <button
             type="button"
@@ -121,6 +134,7 @@ export default function ContactMessageForm() {
               name="name"
               type="text"
               required
+              maxLength={CONTACT_LIMITS.name}
               placeholder="Your Name"
               value={form.name}
               onChange={(e) => set("name", e.target.value)}
@@ -137,6 +151,7 @@ export default function ContactMessageForm() {
               name="email"
               type="email"
               required
+              maxLength={CONTACT_LIMITS.email}
               placeholder="Your E-mail Address"
               value={form.email}
               onChange={(e) => set("email", e.target.value)}
@@ -153,6 +168,7 @@ export default function ContactMessageForm() {
               name="subject"
               type="text"
               required
+              maxLength={CONTACT_LIMITS.subject}
               placeholder="Subject"
               value={form.subject}
               onChange={(e) => set("subject", e.target.value)}
@@ -169,6 +185,8 @@ export default function ContactMessageForm() {
               name="message"
               rows={6}
               required
+              minLength={5}
+              maxLength={CONTACT_LIMITS.message}
               placeholder="Message"
               value={form.message}
               onChange={(e) => set("message", e.target.value)}
@@ -177,13 +195,25 @@ export default function ContactMessageForm() {
           </div>
 
           {status === "error" && (
-            <p role="alert" className="text-sm text-magenta">
-              {error} Please try again, or reach us on{" "}
-              <a href={SITE.whatsapp} className="underline">
-                WhatsApp
-              </a>
-              .
-            </p>
+            <div role="alert" className="space-y-2 rounded-xl border border-magenta/30 bg-magenta/5 p-4 text-sm text-primary">
+              <p className="text-magenta">{error}</p>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <a
+                  href={mailtoHref}
+                  className="font-semibold text-primary underline underline-offset-4 hover:text-magenta"
+                >
+                  Open in Email App ({SITE.email}) →
+                </a>
+                <a
+                  href={SITE.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-muted underline underline-offset-4 hover:text-magenta"
+                >
+                  Chat on WhatsApp →
+                </a>
+              </div>
+            </div>
           )}
 
           <div className="pt-2">

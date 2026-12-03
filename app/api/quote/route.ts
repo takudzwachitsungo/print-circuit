@@ -1,4 +1,4 @@
-import { sendMailToSales } from "@/lib/mail";
+import { formatMailHtml, sendMailToSales, type MailDeliveryResult } from "@/lib/mail";
 import {
   formatQuoteItems,
   validateQuote,
@@ -6,8 +6,13 @@ import {
   type QuoteResponse,
 } from "@/lib/quote";
 
-async function deliverQuote(data: QuoteRequest): Promise<void> {
-  await sendMailToSales({
+async function deliverQuote(data: QuoteRequest): Promise<MailDeliveryResult> {
+  const detailsBlock = [
+    ...(data.items?.length ? ["Products:\n" + formatQuoteItems(data.items)] : []),
+    data.details || "(no extra message)",
+  ].join("\n\n");
+
+  return sendMailToSales({
     replyTo: data.email,
     subject: `Quote request: ${data.service} — ${data.name}`,
     text: [
@@ -19,6 +24,16 @@ async function deliverQuote(data: QuoteRequest): Promise<void> {
       "",
       data.details || "(no extra message)",
     ].join("\n"),
+    html: formatMailHtml(
+      "New quote request",
+      [
+        ["Service", data.service],
+        ["Name", data.name],
+        ["Email", data.email],
+        ["Phone", data.phone],
+      ],
+      detailsBlock,
+    ),
   });
 }
 
@@ -37,8 +52,10 @@ export async function POST(request: Request): Promise<Response> {
     return Response.json(res, { status: 400 });
   }
 
+  let delivered = false;
   try {
-    await deliverQuote(result.data);
+    const mailResult = await deliverQuote(result.data);
+    delivered = mailResult.delivered;
   } catch (err) {
     // Surface the real SMTP error in the server (Vercel) logs for debugging.
     console.error("[quote] delivery failed:", err);
@@ -50,5 +67,11 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const res: QuoteResponse = { ok: true };
-  return Response.json(res, { status: 200 });
+  return Response.json(res, {
+    status: 200,
+    headers: {
+      "Cache-Control": "no-store",
+      "X-Mail-Delivered": delivered ? "true" : "false",
+    },
+  });
 }
