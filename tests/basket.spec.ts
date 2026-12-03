@@ -43,7 +43,7 @@ test("corrupt saved basket is ignored", async ({ page }) => {
       sessionStorage.setItem("seeded", "1");
     }
   });
-  await page.goto("/shop");
+  await page.goto("/shop?cat=stationery-supplies");
   await expect(page.getByRole("button", { name: "Quote basket, 0 items" })).toBeVisible();
   await page.getByRole("article", { name: "Envelopes" }).getByRole("button", { name: "+ Add to quote" }).click();
   await expect(page.getByRole("button", { name: "Quote basket, 1 item" })).toBeVisible();
