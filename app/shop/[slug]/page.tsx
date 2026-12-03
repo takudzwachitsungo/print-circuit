@@ -6,6 +6,7 @@ import { CATEGORY_SHORT, PRODUCTS, getProduct, relatedProducts } from "@/lib/pro
 import ProductImage from "@/components/shop/ProductImage";
 import ProductGrid from "@/components/shop/ProductGrid";
 import ProductConfigurator from "@/components/shop/ProductConfigurator";
+import ShareProductButton from "@/components/shop/ShareProductButton";
 import SectionHeading from "@/components/ui/SectionHeading";
 
 export function generateStaticParams() {
@@ -27,7 +28,20 @@ export async function generateMetadata({
     title: product.name,
     description,
     alternates: { canonical: `/shop/${slug}` },
-    openGraph: { title: product.name, description, url: `/shop/${slug}` },
+    openGraph: {
+      title: product.name,
+      description,
+      url: `/shop/${slug}`,
+      ...(product.image
+        ? { images: [{ url: product.image, width: 1200, height: 1200, alt: product.name }] }
+        : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: product.name,
+      description,
+      ...(product.image ? { images: [product.image] } : {}),
+    },
   };
 }
 
@@ -79,6 +93,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <p className="mt-4 text-lg text-muted">{product.blurb}</p>
 
           <ProductConfigurator product={product} />
+
+          <ShareProductButton product={product} />
 
           <p className="mt-8 text-sm text-muted">
             Prices depend on quantity, size and finish — we&rsquo;ll send an exact quote, usually the

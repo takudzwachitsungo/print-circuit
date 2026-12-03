@@ -1,5 +1,6 @@
-import { getProduct } from "./products";
+import { getProduct, type Product } from "./products";
 import { QUOTE_LIMITS, formatQuoteItems, type QuoteItem } from "./quote";
+import { SITE } from "./site";
 
 /** localStorage key for the visitor's quote basket. */
 export const BASKET_KEY = "pc-quote-basket";
@@ -130,4 +131,36 @@ export function buildWhatsAppMessage(items: QuoteItem[]): string {
 
 export function whatsappHref(base: string, items: QuoteItem[]): string {
   return `${base}?text=${encodeURIComponent(buildWhatsAppMessage(items))}`;
+}
+
+export function productCanonicalUrl(slug: string, siteUrl: string = SITE.url): string {
+  return `${siteUrl}/shop/${slug}`;
+}
+
+export function buildProductShareText(
+  product: Pick<Product, "slug" | "name" | "blurb" | "price">,
+  siteUrl: string = SITE.url,
+): string {
+  const url = productCanonicalUrl(product.slug, siteUrl);
+  const priceLine = product.price ? `Price: ${product.price}` : null;
+  return [`*${product.name}* — Print Circuit`, product.blurb, priceLine, url]
+    .filter(Boolean)
+    .join("\n");
+}
+
+export function shareProductWhatsAppHref(
+  product: Pick<Product, "slug" | "name" | "blurb" | "price">,
+  siteUrl: string = SITE.url,
+): string {
+  return `https://wa.me/?text=${encodeURIComponent(buildProductShareText(product, siteUrl))}`;
+}
+
+export function enquireProductWhatsAppHref(
+  base: string,
+  product: Pick<Product, "slug" | "name">,
+  siteUrl: string = SITE.url,
+): string {
+  const url = productCanonicalUrl(product.slug, siteUrl);
+  const msg = `Hi Print Circuit, I'd like to enquire about ${product.name}.\n${url}`;
+  return `${base}?text=${encodeURIComponent(msg)}`;
 }

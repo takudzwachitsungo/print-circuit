@@ -8,6 +8,7 @@ import { useId, useState } from "react";
 import { SITE } from "@/lib/site";
 import { CATEGORY_SHORT } from "@/lib/products";
 import SocialLinks from "@/components/ui/SocialLinks";
+import InstallAppButton from "@/components/pwa/InstallAppButton";
 import { BagIcon, SearchIcon } from "@/components/ui/icons";
 import { useBasket } from "@/components/shop/BasketProvider";
 
@@ -184,7 +185,17 @@ export default function Navbar() {
             <a href={tel(PHONE)} className="mt-4 block px-3 text-sm text-primary">
               Call {PHONE}
             </a>
+            <a
+              href={SITE.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
+              className="mt-2 block px-3 text-sm font-medium text-[#1e8e4e] hover:underline"
+            >
+              Chat on WhatsApp →
+            </a>
             <SocialLinks className="mt-3 px-3" />
+            <InstallAppButton tone="light" className="mt-4 px-3" />
           </div>
         )}
       </header>

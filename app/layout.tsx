@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { display, body } from "./fonts";
 import { SITE } from "@/lib/site";
+import { PWA_THEME_COLOR } from "@/lib/pwa";
 import JsonLd from "@/components/seo/JsonLd";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import Navbar from "@/components/layout/Navbar";
@@ -9,16 +10,33 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import FloatingButtons from "@/components/ui/FloatingButtons";
 import BasketProvider from "@/components/shop/BasketProvider";
+import { PwaProvider } from "@/components/pwa/PwaProvider";
+import InstallPromptBanner from "@/components/pwa/InstallPromptBanner";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  themeColor: PWA_THEME_COLOR,
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
+  applicationName: SITE.name,
   title: {
     default: "Print Circuit | Printing & Branding in Zimbabwe",
     template: "%s | Print Circuit",
   },
   description:
     "Print Circuit is a Harare-based printing, branding, signage and design company serving businesses across Zimbabwe.",
+  appleWebApp: {
+    capable: true,
+    title: SITE.name,
+    statusBarStyle: "default",
+  },
+  other: {
+    "apple-mobile-web-app-capable": "yes",
+  },
   openGraph: {
     title: "Print Circuit",
     siteName: "Print Circuit",
@@ -46,14 +64,17 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-base text-primary font-body antialiased">
         <JsonLd />
-        <BasketProvider>
-          <SmoothScroll>
-            <Navbar />
-            {children}
-            <Footer />
-          </SmoothScroll>
-          <FloatingButtons />
-        </BasketProvider>
+        <PwaProvider>
+          <BasketProvider>
+            <SmoothScroll>
+              <Navbar />
+              {children}
+              <Footer />
+            </SmoothScroll>
+            <InstallPromptBanner />
+            <FloatingButtons />
+          </BasketProvider>
+        </PwaProvider>
         <Analytics />
         <SpeedInsights />
       </body>

@@ -3,6 +3,7 @@ import Image from "next/image";
 import { SITE } from "@/lib/site";
 import { CATEGORY_SHORT, mostRequested } from "@/lib/products";
 import SocialLinks from "@/components/ui/SocialLinks";
+import InstallAppButton from "@/components/pwa/InstallAppButton";
 
 const COMPANY = [
   { href: "/about", label: "About" },
@@ -32,6 +33,7 @@ export default function Footer() {
               </div>
             ))}
           </dl>
+          <InstallAppButton tone="dark" className="mt-4" />
         </div>
 
         <div>

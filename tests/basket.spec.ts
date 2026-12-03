@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("badge counts lines; drawer edits quantity and removes", async ({ page }) => {
   await page.goto("/shop");
-  await page.getByRole("article", { name: "Business Cards" }).getByRole("button", { name: "+ Add to quote" }).click();
+  await page.getByRole("article", { name: "Business Cards", exact: true }).getByRole("button", { name: "+ Add to quote" }).click();
   await expect(page.getByRole("status")).toContainText("Business Cards added to your quote");
   await page.getByRole("article", { name: "Vinyl Banners" }).getByRole("button", { name: "+ Add to quote" }).click();
   await page.getByRole("button", { name: "Quote basket, 2 items" }).click();
@@ -25,7 +25,7 @@ test("badge counts lines; drawer edits quantity and removes", async ({ page }) =
 
 test("WhatsApp link carries the basket", async ({ page }) => {
   await page.goto("/shop");
-  await page.getByRole("article", { name: "Business Cards" }).getByRole("button", { name: "+ Add to quote" }).click();
+  await page.getByRole("article", { name: "Business Cards", exact: true }).getByRole("button", { name: "+ Add to quote" }).click();
   await page.getByRole("button", { name: "Quote basket, 1 item" }).click();
   const href = await page
     .getByRole("dialog", { name: "Your quote" })

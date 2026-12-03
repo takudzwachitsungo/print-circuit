@@ -3,9 +3,11 @@ import {
   addItem,
   buildWhatsAppMessage,
   clampQty,
+  enquireProductWhatsAppHref,
   itemKey,
   parseBasket,
   removeItem,
+  shareProductWhatsAppHref,
   toQuoteItems,
   updateItem,
   whatsappHref,
@@ -119,4 +121,26 @@ test("note truncation never splits an emoji (WhatsApp link stays encodable)", ()
   const added = addItem([], { slug: "business-cards", note: note + "x".repeat(600) });
   expect(Array.from(added[0].note!).length).toBeLessThanOrEqual(500);
   expect(() => whatsappHref("https://wa.me/1", toQuoteItems(added))).not.toThrow();
+});
+
+test("product WhatsApp share and enquiry links include name, description and canonical URL", () => {
+  const sample = {
+    slug: "business-cards",
+    name: "Business Cards",
+    blurb: "Crisp 350gsm matte or gloss cards.",
+    price: "$15 / 100",
+  };
+  const shareUrl = shareProductWhatsAppHref(sample);
+  expect(shareUrl.startsWith("https://wa.me/?text=")).toBe(true);
+  const shareText = new URL(shareUrl).searchParams.get("text") ?? "";
+  expect(shareText).toContain("Business Cards");
+  expect(shareText).toContain("Crisp 350gsm matte or gloss cards.");
+  expect(shareText).toContain("$15 / 100");
+  expect(shareText).toContain("https://www.printcircuit.co.zw/shop/business-cards");
+
+  const enquireUrl = enquireProductWhatsAppHref("https://wa.me/263788723331", sample);
+  expect(enquireUrl.startsWith("https://wa.me/263788723331?text=")).toBe(true);
+  const enquireText = new URL(enquireUrl).searchParams.get("text") ?? "";
+  expect(enquireText).toContain("Business Cards");
+  expect(enquireText).toContain("https://www.printcircuit.co.zw/shop/business-cards");
 });

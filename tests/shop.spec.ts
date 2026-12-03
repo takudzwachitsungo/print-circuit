@@ -31,7 +31,7 @@ test("search narrows results", async ({ page }) => {
   await page.getByRole("searchbox", { name: "Search the catalogue" }).fill("business cards");
   await page.getByRole("searchbox", { name: "Search the catalogue" }).press("Enter");
   await expect(page).toHaveURL(/\/shop\?q=business\+cards/);
-  await expect(page.getByRole("article", { name: "Business Cards" })).toBeVisible();
+  await expect(page.getByRole("article", { name: "Business Cards", exact: true })).toBeVisible();
   await expect(page.locator("main").getByRole("article")).toHaveCount(
     searchProducts("business cards").length,
   );
@@ -63,7 +63,7 @@ test("odd query strings don't break the page", async ({ page }) => {
 
 test("add to quote persists across reloads", async ({ page }) => {
   await page.goto("/shop");
-  const card = page.getByRole("article", { name: "Business Cards" });
+  const card = page.getByRole("article", { name: "Business Cards", exact: true });
   await card.getByRole("button", { name: "+ Add to quote" }).click();
   await expect(card.getByRole("button", { name: "✓ In your quote" })).toBeVisible();
   await page.reload();
