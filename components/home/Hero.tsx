@@ -1,64 +1,9 @@
 import Link from "next/link";
-import ProductImage from "@/components/shop/ProductImage";
-import AddToQuoteButton from "@/components/shop/AddToQuoteButton";
-import { PRODUCTS, featuredProducts, CATEGORY_SHORT, type Product } from "@/lib/products";
+import { PRODUCTS, CATEGORY_SHORT } from "@/lib/products";
 import { SITE } from "@/lib/site";
-
-function FeatureCard({ product }: { product: Product }) {
-  const titleId = `feature-${product.slug}`;
-  return (
-    <article
-      aria-labelledby={titleId}
-      className="group relative flex gap-5 overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-[#0a0208] via-[#1c0316] to-[#0a0208] p-6 text-white shadow-[0_20px_50px_-14px_rgba(22,20,15,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:border-magenta/60 hover:shadow-[0_24px_56px_-12px_rgba(236,0,140,0.28)] sm:p-7"
-    >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-magenta/25 blur-2xl transition group-hover:bg-magenta/40"
-      />
-      <div className="relative flex min-w-0 flex-1 flex-col">
-        <div className="flex items-center justify-between gap-3">
-          {product.badge && (
-            <span className="rounded-full border border-magenta/40 bg-magenta/20 px-3 py-1 text-xs font-semibold tracking-wide text-pink-200">
-              {product.badge}
-            </span>
-          )}
-          {product.price && (
-            <span className="font-display text-sm font-semibold text-pink-200">
-              {product.price}
-            </span>
-          )}
-        </div>
-        <h2
-          id={titleId}
-          className="mt-3 font-display text-2xl font-bold leading-tight text-white sm:text-3xl"
-        >
-          {product.name}
-        </h2>
-        <p className="mt-2 text-sm leading-relaxed text-white/75">{product.blurb}</p>
-        <div className="mt-auto flex flex-wrap items-center gap-4 pt-5">
-          <AddToQuoteButton slug={product.slug} tone="light" />
-          <Link
-            href={`/shop/${product.slug}`}
-            className="text-sm font-semibold text-white/85 underline underline-offset-4 transition hover:text-white"
-          >
-            View product
-          </Link>
-        </div>
-      </div>
-      <div className="relative hidden shrink-0 self-center sm:block">
-        <ProductImage
-          product={product}
-          sizes="160px"
-          className="w-36 rounded-2xl border border-white/15 bg-white shadow-xl"
-        />
-      </div>
-    </article>
-  );
-}
+import HeroShowcaseSlider from "./HeroShowcaseSlider";
 
 export default function Hero() {
-  const [first, second] = featuredProducts();
-
   return (
     <section
       aria-label="Introduction"
@@ -99,9 +44,9 @@ export default function Hero() {
         </div>
 
         {/* Hero Grid */}
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Heading, Pitch & CTAs */}
-          <div className="flex flex-col justify-between lg:col-span-7">
+          <div className="flex flex-col justify-between lg:col-span-6 xl:col-span-7">
             <div>
               <div className="inline-flex items-center gap-2.5">
                 <span className="flex items-center gap-1" aria-hidden>
@@ -162,10 +107,9 @@ export default function Hero() {
             </ul>
           </div>
 
-          {/* Right Column: Elevated Featured Cards */}
-          <div className="grid gap-4 lg:col-span-5">
-            {first && <FeatureCard product={first} />}
-            {second && <FeatureCard product={second} />}
+          {/* Right Column: Editorial Rotating Showcase Slider */}
+          <div className="lg:col-span-6 xl:col-span-5">
+            <HeroShowcaseSlider />
           </div>
         </div>
       </div>
