@@ -32,3 +32,16 @@ test("footer shows the domain sales and careers emails, not Gmail", async ({ pag
   await expect(footer.getByRole("link", { name: "careers@printcircuit.co.zw" })).toBeVisible();
   await expect(footer).not.toContainText("gmail.com");
 });
+
+test("footer shows accepted payment methods without InnBucks across pages", async ({ page }) => {
+  for (const path of ["/", "/shop", "/quote"]) {
+    await page.goto(path);
+    const payments = page.getByRole("list", { name: "Accepted payment methods" });
+    await expect(payments).toBeVisible();
+    await expect(payments).toContainText("Visa");
+    await expect(payments).toContainText("mastercard");
+    await expect(payments).toContainText("EcoCash");
+    await expect(payments).toContainText("Bank transfer");
+    await expect(payments).not.toContainText(/innbucks|inbucks/i);
+  }
+});

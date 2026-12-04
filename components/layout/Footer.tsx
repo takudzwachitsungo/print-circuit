@@ -107,17 +107,77 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-surface/10">
-        <div className="mx-auto flex max-w-screen-2xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-surface/60 sm:flex-row sm:px-6 lg:px-8 xl:px-10">
-          <p>
+      <div className="border-t border-line bg-white text-primary">
+        <div className="mx-auto flex max-w-screen-2xl flex-col items-center justify-between gap-4 px-4 py-4 text-xs text-muted sm:flex-row sm:px-6 lg:px-8 lg:pr-20 xl:px-10 xl:pr-24">
+          <p className="text-center sm:text-left">
             © {new Date().getFullYear()} {SITE.legalName}. All rights reserved.
           </p>
-          <ul className="flex gap-2">
-            {["Harare-made", "Same-day quotes"].map((chip) => (
-              <li key={chip} className="rounded-md bg-surface/10 px-2.5 py-1 font-medium text-surface/80">
-                {chip}
-              </li>
-            ))}
+
+          <ul
+            aria-label="Accepted payment methods"
+            className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
+          >
+            {/* VISA */}
+            <li aria-label="Visa" title="Visa" className="flex items-center">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 64 20"
+                className="h-4 w-auto fill-[#1A1F71]"
+              >
+                <text
+                  x="0"
+                  y="16"
+                  fontFamily="Arial, Helvetica, sans-serif"
+                  fontSize="18"
+                  fontWeight="900"
+                  fontStyle="italic"
+                  letterSpacing="-0.5"
+                >
+                  VISA
+                </text>
+              </svg>
+              <span className="sr-only">Visa</span>
+            </li>
+
+            {/* Mastercard */}
+            <li aria-label="Mastercard" title="Mastercard" className="flex flex-col items-center">
+              <svg aria-hidden="true" viewBox="0 0 36 22" className="h-5 w-auto">
+                <circle cx="13" cy="11" r="9.5" fill="#EB001B" />
+                <circle cx="23" cy="11" r="9.5" fill="#F79E1B" fillOpacity="0.9" />
+              </svg>
+              <span className="-mt-0.5 text-[9px] font-semibold tracking-tight text-primary">
+                mastercard
+              </span>
+            </li>
+
+            {/* EcoCash */}
+            <li aria-label="EcoCash" title="EcoCash" className="flex items-center font-display text-sm font-bold tracking-tight">
+              <span className="text-[#1D5CA6]">Eco</span>
+              <span className="text-[#D9232A]">Cash</span>
+            </li>
+
+            {/* Bank transfer */}
+            <li className="flex items-center gap-1.5 text-xs font-semibold text-primary">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4 text-muted"
+              >
+                <path d="M3 10h18" />
+                <path d="M5 10v7" />
+                <path d="M10 10v7" />
+                <path d="M14 10v7" />
+                <path d="M19 10v7" />
+                <path d="M3 20h18" />
+                <path d="m12 3 9 5H3l9-5Z" />
+              </svg>
+              <span>Bank transfer</span>
+            </li>
           </ul>
         </div>
       </div>
