@@ -160,6 +160,24 @@ test("product page includes WhatsApp share link, enquiry link, and product OG im
   await expect(enquireLink).toHaveAttribute("href", /^https:\/\/wa\.me\/263788723331\?text=/);
 });
 
+test("privacy policy and assetlinks.json resolve cleanly for Play Store", async ({
+  request,
+}) => {
+  const privacy = await request.get("/privacy");
+  expect(privacy.status()).toBe(200);
+  const html = await privacy.text();
+  expect(html).toContain("Privacy Policy");
+  expect(html).toContain("sales@printcircuit.co.zw");
+
+  const assetlinks = await request.get("/.well-known/assetlinks.json");
+  expect(assetlinks.status()).toBe(200);
+  expect(assetlinks.headers()["content-type"]).toContain("application/json");
+  const json = await assetlinks.json();
+  expect(Array.isArray(json)).toBe(true);
+  expect(json[0].target.package_name).toBe("zw.co.printcircuit.twa");
+  expect(json[0].target.sha256_cert_fingerprints.length).toBeGreaterThan(0);
+});
+
 test("mobile layout has no horizontal overflow across key routes", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const route of ["/", "/shop", "/shop/business-cards", "/contact", "/offline"]) {

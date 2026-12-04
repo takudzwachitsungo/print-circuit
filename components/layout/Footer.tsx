@@ -10,6 +10,7 @@ const COMPANY = [
   { href: "/work", label: "Our work" },
   { href: "/services", label: "Services" },
   { href: "/contact", label: "Contact" },
+  { href: "/privacy", label: "Privacy Policy" },
 ];
 
 const heading = "text-xs font-medium uppercase tracking-[0.2em] text-surface/50";

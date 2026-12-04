@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "zw.co.printcircuit.twa",
+      "sha256_cert_fingerprints": [
+        "81:D3:23:01:45:94:D3:B6:C3:2F:75:A8:41:39:A9:5A:7C:E2:0D:1B:6F:F3:53:AD:C0:68:37:3C:FC:DB:D8:0B"
+      ]
+    }
+  }
+]

@@ -42,6 +42,18 @@ yarn-error.log*
 # vercel
 .vercel
 
+# Play Store / Android TWA secrets & build artifacts
+/play-store/*.keystore
+/play-store/*.jks
+/play-store/keystore-credentials.txt
+/play-store/*.aab
+/play-store/*.apk
+/android-twa/.gradle/
+/android-twa/build/
+/android-twa/app/build/
+/android-twa/*.keystore
+/android-twa/*.jks
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

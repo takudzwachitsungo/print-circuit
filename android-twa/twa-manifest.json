@@ -1,0 +1,63 @@
+{
+  "packageId": "zw.co.printcircuit.twa",
+  "host": "www.printcircuit.co.zw",
+  "name": "Print Circuit",
+  "launcherName": "Print Circuit",
+  "display": "standalone",
+  "themeColor": "#F7F5F0",
+  "themeColorDark": "#16140F",
+  "navigationColor": "#F7F5F0",
+  "navigationColorDark": "#16140F",
+  "navigationDividerColor": "#E7E3DA",
+  "navigationDividerColorDark": "#27241D",
+  "backgroundColor": "#F7F5F0",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://www.printcircuit.co.zw/icons/icon-512x512.png",
+  "maskableIconUrl": "https://www.printcircuit.co.zw/icons/icon-maskable-512x512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "../play-store/printcircuit-release.keystore",
+    "alias": "printcircuit"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Browse Shop",
+      "shortName": "Shop",
+      "url": "https://www.printcircuit.co.zw/shop",
+      "chosenIconUrl": "https://www.printcircuit.co.zw/icons/icon-192x192.png"
+    },
+    {
+      "name": "Request a Quote",
+      "shortName": "Quote",
+      "url": "https://www.printcircuit.co.zw/contact",
+      "chosenIconUrl": "https://www.printcircuit.co.zw/icons/icon-192x192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://www.printcircuit.co.zw/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://www.printcircuit.co.zw/",
+  "minSdkVersion": 21,
+  "orientation": "portrait",
+  "fingerprints": [
+    {
+      "name": "upload-key",
+      "value": "81:D3:23:01:45:94:D3:B6:C3:2F:75:A8:41:39:A9:5A:7C:E2:0D:1B:6F:F3:53:AD:C0:68:37:3C:FC:DB:D8:0B"
+    }
+  ],
+  "additionalTrustedOrigins": [
+    "https://printcircuit.co.zw"
+  ],
+  "retainedBundles": [],
+  "appVersion": "1.0.0"
+}
