@@ -5,34 +5,11 @@ import { useState } from "react";
 import { SITE } from "@/lib/site";
 import { getProduct } from "@/lib/products";
 import { itemKey, toQuoteItems } from "@/lib/basket";
-import { formatQuoteItems, shouldUseFallback, type QuoteRequest } from "@/lib/quote";
+import { type QuoteRequest } from "@/lib/quote";
+import { submitQuoteRequest } from "@/lib/quote-submit";
 import { useBasket } from "@/components/shop/BasketProvider";
 import QtyInput from "@/components/shop/QtyInput";
 import { buttonClass } from "@/components/ui/ButtonLink";
-
-import { isLocalHostname, relaySubmission, type RelayResult } from "@/lib/client-mail";
-
-// Env-gated & FormSubmit reliability fallbacks. Forms post to /api/quote first;
-// client relays fire when /api/quote signals unconfigured server mail or errors.
-function deliverViaClientRelays(data: QuoteRequest): Promise<RelayResult> {
-  const { items, ...rest } = data;
-  const details = [items?.length ? formatQuoteItems(items) : "", rest.details]
-    .filter(Boolean)
-    .join("\n\n");
-
-  return relaySubmission({
-    emailJs: { ...rest, details },
-    formSubmit: {
-      name: rest.name,
-      email: rest.email,
-      _replyto: rest.email,
-      phone: rest.phone,
-      service: rest.service,
-      _subject: `Quote request: ${rest.service} — ${rest.name}`,
-      message: details || "(no extra message)",
-    },
-  });
-}
 
 type Status = "idle" | "submitting" | "success" | "error";
 type Fields = Omit<QuoteRequest, "items">;
@@ -76,40 +53,14 @@ export default function QuoteForm() {
     const payload: QuoteRequest = hasItems
       ? { ...form, service: "", items: toQuoteItems(basket.items) }
       : form;
-    const succeed = () => {
+    const result = await submitQuoteRequest(payload);
+    if (result.ok) {
       basket.clear();
       setStatus("success");
-    };
-    try {
-      const res = await fetch("/api/quote", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const deliveredHeader = res.headers.get("X-Mail-Delivered");
-      if (res.ok && (deliveredHeader !== "false" || isLocalHostname())) {
-        return succeed();
-      }
-      if (res.ok || shouldUseFallback(res.status)) {
-        const relay = await deliverViaClientRelays(payload);
-        if (relay.sent) return succeed();
-        if (res.ok) {
-          setStatus("error");
-          setError(relay.reason || "Direct mail delivery is unavailable right now.");
-          return;
-        }
-      }
-      const body = await res.json().catch(() => ({}));
-      setStatus("error");
-      setError(typeof body.error === "string" ? body.error : "Something went wrong.");
-    } catch {
-      if (shouldUseFallback(null)) {
-        const relay = await deliverViaClientRelays(payload);
-        if (relay.sent) return succeed();
-      }
-      setStatus("error");
-      setError("We couldn't reach the server.");
+      return;
     }
+    setStatus("error");
+    setError(result.error);
   }
 
   if (status === "success") {

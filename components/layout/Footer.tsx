@@ -9,6 +9,7 @@ const COMPANY = [
   { href: "/about", label: "About" },
   { href: "/work", label: "Our work" },
   { href: "/services", label: "Services" },
+  { href: "/quote", label: "Online Quote" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy Policy" },
 ];
@@ -18,7 +19,7 @@ const link = "text-sm text-surface/80 transition-colors hover:text-surface";
 
 export default function Footer() {
   return (
-    <footer className="mt-auto bg-ink text-surface">
+    <footer className="mt-auto bg-ink text-surface print:hidden">
       <div className="mx-auto grid max-w-screen-2xl gap-10 px-4 py-16 sm:px-6 lg:px-8 xl:px-10 md:grid-cols-2 lg:grid-cols-5">
         <div>
           <Link href="/" className="flex items-center gap-2.5 font-display text-lg font-semibold">

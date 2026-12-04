@@ -111,14 +111,14 @@ export default function Navbar() {
 
   return (
     <>
-      <div className="bg-ink px-4 py-2 text-center text-xs text-surface">
+      <div className="bg-ink px-4 py-2 text-center text-xs text-surface print:hidden">
         Print Circuit, Harare ·{" "}
         <Link href="/shop" className="font-medium underline underline-offset-2">
           Get a quote in minutes →
         </Link>
       </div>
 
-      <header className="sticky top-0 z-50 border-b border-line bg-base/95 backdrop-blur">
+      <header className="sticky top-0 z-50 border-b border-line bg-base/95 backdrop-blur print:hidden">
         <div className="mx-auto flex max-w-screen-2xl items-center gap-4 px-4 py-3 sm:px-6 lg:px-8 xl:px-10">
           <Link href="/" className="flex shrink-0 items-center gap-2.5 font-display text-lg font-bold text-primary transition-opacity hover:opacity-95">
             {/* Decorative — the wordmark beside it carries the name. */}

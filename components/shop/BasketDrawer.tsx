@@ -119,8 +119,11 @@ export default function BasketDrawer() {
         )}
 
         {items.length > 0 && (
-          <div className="space-y-3 border-t border-line px-6 py-4">
-            <Link href="/contact" onClick={close} className={buttonClass("primary", "w-full")}>
+          <div className="space-y-2.5 border-t border-line px-6 py-4">
+            <Link href="/quote" onClick={close} className={buttonClass("primary", "w-full")}>
+              Get instant quote (PDF)
+            </Link>
+            <Link href="/contact" onClick={close} className={buttonClass("outline", "w-full")}>
               Request quote
             </Link>
             <a

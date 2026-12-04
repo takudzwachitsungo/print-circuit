@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { Product } from "@/lib/products";
 import { buttonClass } from "@/components/ui/ButtonLink";
@@ -7,18 +8,23 @@ import { useBasket } from "./BasketProvider";
 import QtyInput from "./QtyInput";
 
 export default function ProductConfigurator({ product }: { product: Product }) {
+  const router = useRouter();
   const { add, open } = useBasket();
   const [option, setOption] = useState<string | undefined>(product.options?.[0]);
   const [qty, setQty] = useState(1);
   const [note, setNote] = useState("");
+
+  function commitToBasket() {
+    add({ slug: product.slug, qty, option, note: note.trim() || undefined });
+    setNote("");
+  }
 
   return (
     <form
       aria-label={`Configure ${product.name}`}
       onSubmit={(e) => {
         e.preventDefault();
-        add({ slug: product.slug, qty, option, note: note.trim() || undefined });
-        setNote("");
+        commitToBasket();
       }}
       className="mt-8 space-y-6"
     >
@@ -69,6 +75,16 @@ export default function ProductConfigurator({ product }: { product: Product }) {
       <div className="flex flex-wrap gap-3">
         <button type="submit" className={buttonClass("primary")}>
           Add to quote
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            commitToBasket();
+            router.push("/quote?step=details");
+          }}
+          className={buttonClass("outline")}
+        >
+          Get instant quote (PDF)
         </button>
         <button type="button" onClick={open} className={buttonClass("outline")}>
           View quote
