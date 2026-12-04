@@ -25,7 +25,7 @@ export default function Testimonials() {
       <ul className="mt-8 grid gap-4 md:grid-cols-3">
         {QUOTES.map((q) => (
           <li key={q.name}>
-            <figure className="flex h-full flex-col rounded-3xl bg-tint-pink p-8">
+            <figure className="flex h-full flex-col rounded-3xl border border-line bg-white p-8 shadow-2xs">
               <blockquote className="flex-1 font-display text-lg leading-snug text-primary">
                 &ldquo;{q.quote}&rdquo;
               </blockquote>

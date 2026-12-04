@@ -16,13 +16,32 @@ test("hero shows headline, CTAs and 7-slide rotating services showcase", async (
   const carousel = hero.getByRole("region", { name: "Featured services showcase" });
   await expect(carousel).toBeVisible();
   await expect(carousel).toContainText("01 / 07");
-  await expect(carousel.getByRole("link", { name: /T-Shirt Printing/i })).toBeVisible();
+  await expect(carousel.getByRole("link", { name: "T-Shirt Printing", exact: true })).toBeVisible();
 
   await carousel.getByRole("button", { name: "Next slide" }).click();
   await expect(carousel).toContainText("02 / 07");
-  await expect(carousel.getByRole("link", { name: /Banner Printing/i })).toBeVisible();
+  await expect(carousel.getByRole("link", { name: "Banner Printing", exact: true })).toBeVisible();
 
-  await carousel.getByRole("button", { name: "Show Flyers & Brochures" }).click();
+  await carousel.getByRole("button", { name: "Previous slide" }).click();
+  await expect(carousel).toContainText("01 / 07");
+
+  await carousel.getByRole("tab", { name: "Show Flyers & Brochures" }).click();
   await expect(carousel).toContainText("07 / 07");
-  await expect(carousel.getByRole("link", { name: /Flyers & Brochures/i })).toBeVisible();
+  await expect(carousel.getByRole("link", { name: "Flyers & Brochures", exact: true })).toBeVisible();
+});
+
+test("mobile slider and white homepage have zero overflow and interactive slide bar", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+  );
+  expect(overflow).toBe(false);
+
+  const carousel = page.getByRole("region", { name: "Featured services showcase" });
+  await carousel.getByRole("tab", { name: "Show Website Development" }).click();
+  await expect(carousel).toContainText("05 / 07");
+  await expect(carousel.getByRole("link", { name: "Website Development", exact: true })).toBeVisible();
 });
