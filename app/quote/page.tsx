@@ -17,7 +17,7 @@ export default function QuotePage() {
         aria-label="Online Quotation"
         className="w-full border-b border-line bg-white print:hidden"
       >
-        <div className="mx-auto w-full max-w-screen-2xl px-4 pb-10 pt-10 sm:px-6 sm:pb-12 sm:pt-14 lg:px-8 xl:px-10">
+        <div className="mx-auto w-full max-w-[1220px] px-5 pb-10 pt-10 sm:px-8 sm:pb-12 sm:pt-14 lg:px-10">
           <div className="flex items-center gap-3">
             <span className="h-0.5 w-10 bg-magenta" />
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-magenta">
@@ -35,7 +35,7 @@ export default function QuotePage() {
 
       <Suspense
         fallback={
-          <div className="mx-auto w-full max-w-screen-2xl px-4 py-12 text-sm text-muted sm:px-6 lg:px-8 xl:px-10">
+          <div className="mx-auto w-full max-w-[1220px] px-5 py-12 text-sm text-muted sm:px-8 lg:px-10">
             Loading your quote…
           </div>
         }

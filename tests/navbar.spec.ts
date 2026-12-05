@@ -21,3 +21,25 @@ test("primary nav links and categories menu", async ({ page }) => {
   );
   await expect(nav.getByRole("link", { name: /Call/ })).toHaveAttribute("href", "tel:+263788723331");
 });
+
+test("top black bar is removed, nav bar is pink with hover styling, and home container is centered", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+
+  await expect(page.getByText(/Get a quote in minutes/i)).toHaveCount(0);
+
+  const nav = page.getByRole("navigation", { name: "Primary" });
+  await expect(nav).toHaveClass(/bg-magenta/);
+
+  // Equal centered horizontal spacing at 1440px desktop width
+  const containerMargins = await page
+    .locator("main section[aria-labelledby='categories-heading']")
+    .evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      return { left: Math.round(rect.left), right: Math.round(window.innerWidth - rect.right) };
+    });
+  expect(containerMargins.left).toBeGreaterThan(60);
+  expect(Math.abs(containerMargins.left - containerMargins.right)).toBeLessThanOrEqual(2);
+});

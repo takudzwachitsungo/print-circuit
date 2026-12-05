@@ -20,7 +20,7 @@ export default function ContactPage() {
         aria-label="Contact Print Circuit"
         className="relative w-full border-b border-line bg-white"
       >
-        <div className="relative mx-auto w-full max-w-screen-2xl px-4 pt-10 pb-12 sm:px-6 sm:pt-14 sm:pb-14 lg:px-8 xl:px-10">
+        <div className="relative mx-auto w-full max-w-[1220px] px-5 pt-10 pb-12 sm:px-8 sm:pt-14 sm:pb-14 lg:px-10">
           {/* Top Eyebrow */}
           <div className="flex items-center gap-3">
             <span className="h-0.5 w-10 bg-magenta" />
@@ -41,7 +41,7 @@ export default function ContactPage() {
       </section>
 
       {/* Contact Strip + Forms & Studio Details */}
-      <div className="mx-auto w-full max-w-screen-2xl px-4 pb-20 pt-10 sm:px-6 sm:pt-14 lg:px-8 xl:px-10">
+      <div className="mx-auto w-full max-w-[1220px] px-5 pb-16 pt-10 sm:px-8 sm:pb-20 sm:pt-14 lg:px-10">
         {/* Clean 3-column Contact Bar (Call Us / Send an Email / Our Location) */}
         <section
           aria-label="Contact summary"

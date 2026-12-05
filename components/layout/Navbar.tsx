@@ -66,16 +66,22 @@ function BasketButton() {
   );
 }
 
+const navItemBase =
+  "relative rounded-lg px-3.5 py-2 font-medium transition-all duration-200";
+const navItemActive = "bg-white text-magenta font-semibold shadow-xs";
+const navItemIdle =
+  "text-white/95 hover:bg-white/20 hover:text-white hover:-translate-y-0.5 after:absolute after:inset-x-3.5 after:bottom-1 after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-white after:transition-transform after:duration-200 hover:after:scale-x-100";
+
 function CategoriesMenu({ isActive = false }: { isActive?: boolean }) {
   return (
     <div className="group relative">
       <button
         type="button"
         aria-haspopup="true"
-        className={`rounded-lg px-3 py-1.5 font-medium transition-colors ${
+        className={`${navItemBase} ${
           isActive
-            ? "bg-tint-pink text-magenta font-semibold"
-            : "text-muted hover:text-primary group-focus-within:text-primary"
+            ? navItemActive
+            : `${navItemIdle} group-focus-within:bg-white/20 group-focus-within:text-white`
         }`}
       >
         Categories ▾
@@ -87,7 +93,7 @@ function CategoriesMenu({ isActive = false }: { isActive?: boolean }) {
               <Link
                 href={`/shop?cat=${s.slug}`}
                 onClick={(e) => e.currentTarget.blur()}
-                className="block rounded-lg px-3 py-2 text-sm text-primary hover:bg-base"
+                className="block rounded-lg px-3 py-2 text-sm text-primary transition-colors hover:bg-tint-pink hover:text-magenta"
               >
                 {CATEGORY_SHORT[s.slug]}
               </Link>
@@ -104,22 +110,16 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
-  const linkClass = (href: string) =>
+  const linkClass = (href: string) => `${navItemBase} ${isActive(href) ? navItemActive : navItemIdle}`;
+  const mobileLinkClass = (href: string) =>
     `rounded-lg px-3 py-1.5 font-medium transition-colors ${
       isActive(href) ? "bg-tint-pink text-magenta font-semibold" : "text-muted hover:text-primary"
     }`;
 
   return (
     <>
-      <div className="bg-ink px-4 py-2 text-center text-xs text-surface print:hidden">
-        Print Circuit, Harare ·{" "}
-        <Link href="/shop" className="font-medium underline underline-offset-2">
-          Get a quote in minutes →
-        </Link>
-      </div>
-
       <header className="sticky top-0 z-50 border-b border-line bg-base/95 backdrop-blur print:hidden">
-        <div className="mx-auto flex max-w-screen-2xl items-center gap-4 px-4 py-3 sm:px-6 lg:px-8 xl:px-10">
+        <div className="mx-auto flex max-w-[1220px] items-center gap-4 px-5 py-3 sm:px-8 lg:px-10">
           <Link href="/" className="flex shrink-0 items-center gap-2.5 font-display text-lg font-bold text-primary transition-opacity hover:opacity-95">
             {/* Decorative — the wordmark beside it carries the name. */}
             <Image src="/logo.png" alt="" width={256} height={240} priority className="h-10 w-auto" />
@@ -162,7 +162,7 @@ export default function Navbar() {
             <ul className="space-y-1">
               {LINKS.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} onClick={() => setMenuOpen(false)} className={`block ${linkClass(l.href)}`}>
+                  <Link href={l.href} onClick={() => setMenuOpen(false)} className={`block ${mobileLinkClass(l.href)}`}>
                     {l.label}
                   </Link>
                 </li>
@@ -200,24 +200,26 @@ export default function Navbar() {
         )}
       </header>
 
-      <nav aria-label="Primary" className="hidden border-b border-line md:block">
-        <div className="mx-auto flex max-w-screen-2xl items-center gap-1 px-4 py-2 text-sm sm:px-6 lg:px-8 xl:px-10">
-          {LINKS.slice(0, 2).map((l) => (
-            <Link key={l.href} href={l.href} className={linkClass(l.href)}>
-              {l.label}
-            </Link>
-          ))}
-          <CategoriesMenu isActive={pathname.includes("cat=")} />
-          {LINKS.slice(2).map((l) => (
-            <Link key={l.href} href={l.href} className={linkClass(l.href)}>
-              {l.label}
-            </Link>
-          ))}
-          <div className="ml-auto flex items-center gap-4">
-            <a href={tel(PHONE)} className="text-muted transition-colors hover:text-primary">
-              Call <span className="font-medium text-primary">{PHONE}</span>
+      <nav aria-label="Primary" className="hidden border-b border-magenta/90 bg-magenta text-white shadow-xs md:block print:hidden">
+        <div className="mx-auto flex max-w-[1220px] items-center justify-between gap-4 px-5 py-2 text-sm sm:px-8 lg:px-10">
+          <div className="flex flex-1 items-center justify-center gap-1 lg:gap-2">
+            {LINKS.slice(0, 2).map((l) => (
+              <Link key={l.href} href={l.href} className={linkClass(l.href)}>
+                {l.label}
+              </Link>
+            ))}
+            <CategoriesMenu isActive={pathname.includes("cat=")} />
+            {LINKS.slice(2).map((l) => (
+              <Link key={l.href} href={l.href} className={linkClass(l.href)}>
+                {l.label}
+              </Link>
+            ))}
+          </div>
+          <div className="flex shrink-0 items-center gap-4">
+            <a href={tel(PHONE)} className="text-white/90 transition-colors hover:text-white">
+              Call <span className="font-semibold text-white">{PHONE}</span>
             </a>
-            <SocialLinks variant="compact" />
+            <SocialLinks variant="compact" tone="dark" />
           </div>
         </div>
       </nav>

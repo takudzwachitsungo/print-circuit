@@ -70,7 +70,9 @@ export default function SocialLinks({
             aria-label={`Print Circuit on ${label}`}
             className={
               compact
-                ? "flex h-8 w-8 items-center justify-center rounded-full text-muted transition-colors hover:text-magenta"
+                ? tone === "dark"
+                  ? "flex h-8 w-8 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/20 hover:text-white"
+                  : "flex h-8 w-8 items-center justify-center rounded-full text-muted transition-colors hover:text-magenta"
                 : pill
             }
           >
