@@ -33,27 +33,27 @@ export default function Hero() {
           ))}
         </div>
 
-        {/* Hero Grid */}
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
+        {/* Hero Grid — wider right column for prominent rectangular showcase slider */}
+        <div className="grid items-center gap-7 lg:grid-cols-12 lg:gap-8">
           {/* Left Column: Heading, Pitch & CTAs */}
-          <div className="flex min-w-0 flex-col justify-between lg:col-span-6 xl:col-span-7">
+          <div className="flex min-w-0 flex-col justify-between lg:col-span-5">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted">
                 Harare, Zimbabwe
               </p>
 
-              <h1 className="mt-4 max-w-2xl font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-primary sm:mt-5 sm:text-6xl sm:leading-[1.1] lg:text-[4rem]">
+              <h1 className="mt-3 max-w-xl font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-primary sm:mt-4 sm:text-5xl lg:text-[3.1rem] xl:text-[3.45rem]">
                 Bringing Your Ideas{" "}
                 <br className="hidden sm:inline" />
                 to Print.
               </h1>
 
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:mt-6 sm:text-lg sm:leading-relaxed">
+              <p className="mt-4 max-w-lg text-base leading-relaxed text-muted sm:mt-5 sm:text-lg sm:leading-relaxed">
                 Professional printing, graphic design, branding, stationery supplies and web
                 development solutions that help your business stand out.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-6 flex flex-wrap items-center gap-3.5">
                 <Link
                   href="/contact"
                   className="inline-flex items-center justify-center rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/15 transition-all hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-xl"
@@ -90,8 +90,8 @@ export default function Hero() {
             </ul>
           </div>
 
-          {/* Right Column: Editorial Rotating Showcase Slider */}
-          <div className="min-w-0 lg:col-span-6 xl:col-span-5">
+          {/* Right Column: Large Rectangular Rotating Showcase Slider */}
+          <div className="min-w-0 lg:col-span-7">
             <HeroShowcaseSlider />
           </div>
         </div>

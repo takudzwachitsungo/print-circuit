@@ -28,6 +28,10 @@ test("hero shows headline, CTAs and 7-slide rotating services showcase", async (
   await carousel.getByRole("tab", { name: "Show Flyers & Brochures" }).click();
   await expect(carousel).toContainText("07 / 07");
   await expect(carousel.getByRole("link", { name: "Flyers & Brochures", exact: true })).toBeVisible();
+
+  // Slider occupies major rectangular width on desktop cleanly
+  const carouselBox = await carousel.boundingBox();
+  expect(carouselBox?.width ?? 0).toBeGreaterThan(600);
 });
 
 test("mobile slider and white homepage have zero overflow and interactive slide bar", async ({

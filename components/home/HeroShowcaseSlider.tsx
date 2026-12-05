@@ -10,6 +10,7 @@ export interface HeroSlide {
   shortLabel: string;
   eyebrow: string;
   tagline: string;
+  ctaLabel: string;
   image: string;
   alt: string;
   href: string;
@@ -22,6 +23,7 @@ const SLIDES: HeroSlide[] = [
     shortLabel: "T-Shirts",
     eyebrow: "Custom Apparel",
     tagline: "Wear your brand with pride.",
+    ctaLabel: "Shop T-Shirts",
     image: "/products/custom-t-shirts.jpg",
     alt: "Custom printed white t-shirt featuring the Print Circuit logo",
     href: "/shop/custom-t-shirts",
@@ -32,6 +34,7 @@ const SLIDES: HeroSlide[] = [
     shortLabel: "Banners",
     eyebrow: "Large Format",
     tagline: "Where ideas meet colour.",
+    ctaLabel: "Explore Banners",
     image: "/showcase/large-format-printing.jpg",
     alt: "Large-format full-colour Print Circuit billboard and outdoor banner printing",
     href: "/shop?cat=signage-advertising",
@@ -42,6 +45,7 @@ const SLIDES: HeroSlide[] = [
     shortLabel: "Stickers",
     eyebrow: "Die-Cut Print",
     tagline: "Sharp cut, waterproof finish.",
+    ctaLabel: "Order Stickers",
     image: "/showcase/hero-stickers.jpg",
     alt: "Custom die-cut gloss vinyl stickers and brand product labels",
     href: "/shop/stickers-labels",
@@ -52,6 +56,7 @@ const SLIDES: HeroSlide[] = [
     shortLabel: "Logo Design",
     eyebrow: "Brand Identity",
     tagline: "Marks built to stand out.",
+    ctaLabel: "Start Branding",
     image: "/products/brand-guidelines.jpg",
     alt: "Open brand book displaying logo design and colour guidelines on a studio desk",
     href: "/shop/logo-design",
@@ -62,6 +67,7 @@ const SLIDES: HeroSlide[] = [
     shortLabel: "Websites",
     eyebrow: "Digital Studio",
     tagline: "Fast sites built to convert.",
+    ctaLabel: "View Web Packages",
     image: "/services/web-development/01.jpg",
     alt: "Print Circuit custom mobile-ready business website showcase",
     href: "/shop/business-websites",
@@ -72,6 +78,7 @@ const SLIDES: HeroSlide[] = [
     shortLabel: "Stationery",
     eyebrow: "Office Essentials",
     tagline: "Cohesive print for every desk.",
+    ctaLabel: "Browse Stationery",
     image: "/services/stationery-supplies/01.jpg",
     alt: "Assorted office stationery supplies, binders, notebooks, and pens",
     href: "/shop?cat=stationery-supplies",
@@ -82,6 +89,7 @@ const SLIDES: HeroSlide[] = [
     shortLabel: "Flyers",
     eyebrow: "Promo & Editorial",
     tagline: "Crisp campaigns in every hand.",
+    ctaLabel: "Order Flyers",
     image: "/showcase/hero-flyers.jpg",
     alt: "Full-colour folded company brochures and A5 flyers from Print Circuit",
     href: "/shop/flyers-brochures",
@@ -89,16 +97,18 @@ const SLIDES: HeroSlide[] = [
 ];
 
 const AUTO_ADVANCE_MS = 4500;
-const SWIPE_THRESHOLD_PX = 40;
+const DRAG_THRESHOLD_PX = 40;
 
 export default function HeroShowcaseSlider() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const [manualPause, setManualPause] = useState(false);
+  const pointerStart = useRef<{ x: number; y: number } | null>(null);
   const tabStripRef = useRef<HTMLDivElement>(null);
 
   const total = SLIDES.length;
   const active = SLIDES[index];
+  const isAutoPaused = paused || manualPause;
 
   const next = useCallback(() => {
     setIndex((prev) => (prev + 1) % total);
@@ -109,7 +119,7 @@ export default function HeroShowcaseSlider() {
   }, [total]);
 
   useEffect(() => {
-    if (paused) return;
+    if (isAutoPaused) return;
     if (
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -118,7 +128,7 @@ export default function HeroShowcaseSlider() {
     }
     const timer = window.setInterval(next, AUTO_ADVANCE_MS);
     return () => window.clearInterval(timer);
-  }, [paused, next]);
+  }, [isAutoPaused, next]);
 
   // Keep active mobile tab pill centered horizontally without scrolling the page vertically.
   useEffect(() => {
@@ -130,21 +140,19 @@ export default function HeroShowcaseSlider() {
     strip.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
   }, [index]);
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    const t = e.touches[0];
-    touchStart.current = { x: t.clientX, y: t.clientY };
+  const handlePointerDown = (e: React.PointerEvent) => {
+    pointerStart.current = { x: e.clientX, y: e.clientY };
     setPaused(true);
   };
 
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    const start = touchStart.current;
-    touchStart.current = null;
+  const handlePointerUp = (e: React.PointerEvent) => {
+    const start = pointerStart.current;
+    pointerStart.current = null;
     setPaused(false);
     if (!start) return;
-    const t = e.changedTouches[0];
-    const dx = t.clientX - start.x;
-    const dy = t.clientY - start.y;
-    if (Math.abs(dx) > SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy)) {
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    if (Math.abs(dx) > DRAG_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy)) {
       if (dx < 0) next();
       else prev();
     }
@@ -169,129 +177,118 @@ export default function HeroShowcaseSlider() {
       tabIndex={0}
       onKeyDown={handleKeyDown}
       onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onMouseLeave={() => {
+        setPaused(false);
+        pointerStart.current = null;
+      }}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="relative mx-auto w-full max-w-[540px] pb-6 pt-3 focus:outline-none lg:ml-auto lg:mr-0"
+      className="relative w-full focus:outline-none"
     >
-      {/* Decorative diagonal hatch texture at bottom-left like studio print proof */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute bottom-1 left-0 hidden h-20 w-28 bg-[repeating-linear-gradient(135deg,rgba(22,20,15,0.12)_0px,rgba(22,20,15,0.12)_1.5px,transparent_1.5px,transparent_6px)] opacity-75 sm:block"
-      />
-
-      {/* Circular "FROM CONCEPT TO CREATION" editorial seal at top-right */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute right-2 top-0 z-30 grid h-18 w-18 place-items-center rounded-full border border-primary/20 bg-white shadow-lg sm:-right-3 sm:-top-3 sm:h-24 sm:w-24"
-      >
-        <svg viewBox="0 0 100 100" className="h-full w-full p-1">
-          <defs>
-            <path id="sealTopArc" d="M 16,50 A 34,34 0 1,1 84,50" />
-            <path id="sealBottomArc" d="M 16,52 A 34,34 0 0,0 84,52" />
-          </defs>
-          <text
-            fill="#16140f"
-            fontSize="8.2"
-            fontWeight="700"
-            letterSpacing="1.5"
+      {/* Large Rectangular Sliding Banner Frame */}
+      <div className="relative">
+        <div
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={() => {
+            pointerStart.current = null;
+            setPaused(false);
+          }}
+          className="relative w-full touch-pan-y overflow-hidden rounded-sm border border-line bg-ink shadow-[0_18px_45px_-14px_rgba(22,20,15,0.2)] cursor-grab active:cursor-grabbing"
+        >
+          {/* Horizontal Sliding Track */}
+          <div
+            className="flex transition-transform duration-500 ease-out select-none"
+            style={{ transform: `translate3d(-${index * 100}%, 0, 0)` }}
           >
-            <textPath href="#sealTopArc" startOffset="50%" textAnchor="middle">
-              FROM CONCEPT
-            </textPath>
-          </text>
-          <text
-            fill="#16140f"
-            fontSize="8.2"
-            fontWeight="700"
-            letterSpacing="1.5"
-          >
-            <textPath href="#sealBottomArc" startOffset="50%" textAnchor="middle">
-              TO CREATION
-            </textPath>
-          </text>
-          <path
-            d="M42 58 L58 42 M46 42 H58 V54"
-            fill="none"
-            stroke="#16140f"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </div>
-
-      {/* Main sculptural arch-cropped slider frame (swipeable on touch devices) */}
-      <div
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-        className="relative overflow-hidden rounded-tl-[56px] rounded-tr-3xl rounded-br-3xl rounded-bl-2xl border border-line bg-ink shadow-[0_24px_56px_-14px_rgba(22,20,15,0.2)] sm:ml-6 sm:rounded-tl-[72px]"
-      >
-        <div className="relative aspect-[4/3.6] w-full select-none">
-          {SLIDES.map((slide, i) => {
-            const isCurrent = i === index;
-            return (
+            {SLIDES.map((slide, i) => (
               <div
                 key={slide.id}
-                aria-hidden={!isCurrent}
-                className={`absolute inset-0 transition-all duration-700 ease-out ${
-                  isCurrent
-                    ? "z-10 scale-100 opacity-100"
-                    : "pointer-events-none z-0 scale-[1.03] opacity-0"
-                }`}
+                aria-hidden={i !== index}
+                className="relative aspect-[16/10] w-full shrink-0 sm:aspect-[16/9]"
               >
                 <Image
                   src={slide.image}
                   alt={slide.alt}
                   fill
                   priority={i < 2}
-                  sizes="(min-width: 1024px) 520px, 100vw"
+                  draggable={false}
+                  sizes="(min-width: 1024px) 760px, 100vw"
                   className="object-cover"
                 />
+
+                {/* Editorial gradient overlay for legible headline & CTA */}
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/15 sm:bg-gradient-to-r sm:from-black/15 sm:via-black/30 sm:to-black/80"
+                />
+
+                {/* Top-left service badge */}
+                <div className="absolute left-3.5 top-3.5 z-10 sm:left-6 sm:top-5">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/55 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-md sm:text-[11px]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-magenta" aria-hidden />
+                    {slide.eyebrow}
+                  </span>
+                </div>
+
+                {/* Slide overlay headline + CTA positioned like promo banner */}
+                <div className="absolute inset-x-4 bottom-4 z-10 flex flex-col items-start justify-end text-left sm:inset-y-6 sm:left-auto sm:right-10 sm:max-w-[54%] sm:items-end sm:justify-center sm:text-right">
+                  <p className="font-display text-xl font-extrabold uppercase leading-tight tracking-tight text-white drop-shadow sm:text-2xl lg:text-3xl">
+                    {slide.title}
+                  </p>
+                  <p className="mt-1 font-serif text-sm italic text-white/95 drop-shadow sm:mt-1.5 sm:text-lg">
+                    {slide.tagline}
+                  </p>
+                  <Link
+                    href={slide.href}
+                    tabIndex={i === index ? 0 : -1}
+                    className="mt-3 inline-flex items-center gap-2 rounded-full bg-magenta px-4 py-2 text-xs font-bold uppercase tracking-wide text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-white hover:text-magenta sm:mt-4 sm:px-5 sm:py-2.5 sm:text-sm"
+                  >
+                    <span>{slide.ctaLabel}</span>
+                    <span aria-hidden>→</span>
+                  </Link>
+                </div>
               </div>
-            );
-          })}
-
-          {/* Rich editorial bottom scrim so white text pops cleanly */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/80 via-black/25 to-black/10"
-          />
-
-          {/* Top-left service badge pill inside frame */}
-          <div className="absolute left-5 top-5 z-20 sm:left-8 sm:top-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/50 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-md">
-              <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden />
-              {active.eyebrow}
-            </span>
-          </div>
-
-          {/* Lower editorial serif tagline inside image frame */}
-          <div className="absolute bottom-12 left-5 right-5 z-20 sm:bottom-16 sm:left-8">
-            <p className="font-serif text-lg italic tracking-tight text-white drop-shadow sm:text-2xl">
-              {active.tagline}
-            </p>
+            ))}
           </div>
         </div>
+
+        {/* Left & Right Double-Chevron Edge Arrows (like Pixartprinting) */}
+        <button
+          type="button"
+          onClick={prev}
+          aria-label="Previous slide"
+          className="absolute left-2 top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-white/95 text-sm font-bold text-primary shadow-md transition-all hover:scale-105 hover:bg-magenta hover:text-white hover:border-magenta sm:-left-4"
+        >
+          «
+        </button>
+        <button
+          type="button"
+          onClick={next}
+          aria-label="Next slide"
+          className="absolute right-2 top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-white/95 text-sm font-bold text-primary shadow-md transition-all hover:scale-105 hover:bg-magenta hover:text-white hover:border-magenta sm:-right-4"
+        >
+          »
+        </button>
       </div>
 
-      {/* Floating crisp white bottom bar (interactive & mobile responsive) */}
-      <div className="relative z-20 mx-2 -mt-7 rounded-2xl border border-line bg-white p-3.5 shadow-[0_18px_40px_-10px_rgba(22,20,15,0.14)] sm:-mt-9 sm:ml-14 sm:mr-1 sm:p-4">
-        <div className="flex items-center justify-between gap-2.5 sm:gap-3">
-          <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
-            <span
-              aria-hidden
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-line bg-base text-lg font-medium text-primary"
+      {/* Interactive Bottom Selector Bar */}
+      <div className="mt-3 rounded-xl border border-line bg-white p-3 shadow-xs sm:p-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex min-w-0 flex-1 items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setManualPause((p) => !p)}
+              aria-label={manualPause ? "Resume slideshow" : "Pause slideshow"}
+              title={manualPause ? "Play" : "Pause"}
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line bg-base text-xs font-bold text-primary transition-colors hover:border-magenta hover:text-magenta"
             >
-              +
-            </span>
+              {manualPause ? "▶" : "❚❚"}
+            </button>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[10px] font-semibold uppercase tracking-[0.16em] text-muted sm:text-[11px]">
-                Featured Service
-              </p>
               <Link
                 href={active.href}
-                className="group inline-flex max-w-full items-center gap-1.5 font-display text-sm font-bold text-primary transition-opacity hover:opacity-75 sm:text-[16px]"
+                className="group inline-flex max-w-full items-center gap-1.5 font-display text-sm font-bold text-primary transition-colors hover:text-magenta sm:text-base"
               >
                 <span className="truncate">{active.title}</span>
                 <span aria-hidden className="shrink-0 transition-transform group-hover:translate-x-0.5">
@@ -301,35 +298,17 @@ export default function HeroShowcaseSlider() {
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5">
-            <span className="mr-0.5 font-display text-xs font-semibold tabular-nums text-muted sm:mr-1">
-              {counterLabel}
-            </span>
-            <button
-              type="button"
-              onClick={prev}
-              aria-label="Previous slide"
-              className="grid h-9 w-9 place-items-center rounded-full border border-line bg-white text-base text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
-            >
-              ‹
-            </button>
-            <button
-              type="button"
-              onClick={next}
-              aria-label="Next slide"
-              className="grid h-9 w-9 place-items-center rounded-full border border-line bg-white text-base text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
-            >
-              ›
-            </button>
-          </div>
+          <span className="font-display text-xs font-semibold tabular-nums text-muted">
+            {counterLabel}
+          </span>
         </div>
 
-        {/* Interactive scrollable slide selector pills — scrollable on mobile, wraps cleanly on desktop */}
+        {/* Scrollable on phones, wrapped cleanly on desktop */}
         <div
           ref={tabStripRef}
           role="tablist"
           aria-label="Choose a featured service slide"
-          className="mt-3 flex w-full max-w-full snap-x items-center gap-1.5 overflow-x-auto border-t border-line/80 pt-2.5 sm:flex-wrap sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="mt-2.5 flex w-full max-w-full snap-x items-center gap-1.5 overflow-x-auto border-t border-line/80 pt-2.5 sm:flex-wrap sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {SLIDES.map((slide, i) => {
             const isCurrent = i === index;
@@ -342,10 +321,10 @@ export default function HeroShowcaseSlider() {
                 aria-label={`Show ${slide.title}`}
                 aria-current={isCurrent ? "true" : undefined}
                 onClick={() => setIndex(i)}
-                className={`shrink-0 snap-start whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-medium transition-all ${
+                className={`shrink-0 snap-start whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium transition-all ${
                   isCurrent
-                    ? "bg-primary text-white shadow-2xs"
-                    : "border border-line bg-white text-muted hover:border-primary hover:text-primary"
+                    ? "bg-magenta text-white shadow-2xs"
+                    : "border border-line bg-base text-primary hover:border-magenta hover:bg-tint-pink hover:text-magenta"
                 }`}
               >
                 {slide.shortLabel}
