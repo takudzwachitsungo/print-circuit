@@ -8,7 +8,7 @@ export default function CategoryCards() {
   return (
     <section
       aria-labelledby="categories-heading"
-      className="mx-auto w-full max-w-[1220px] px-5 py-12 sm:px-8 lg:px-10"
+      className="mx-auto w-full max-w-[1330px] px-4 py-6 sm:px-5 sm:py-8 lg:px-5"
     >
       <Reveal>
         <div data-testid="reveal-probe">

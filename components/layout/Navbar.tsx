@@ -119,10 +119,10 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-line bg-base/95 backdrop-blur print:hidden">
-        <div className="mx-auto flex max-w-[1220px] items-center gap-4 px-5 py-3 sm:px-8 lg:px-10">
-          <Link href="/" className="flex shrink-0 items-center gap-2.5 font-display text-lg font-bold text-primary transition-opacity hover:opacity-95">
+        <div className="mx-auto flex max-w-[1330px] items-center gap-2 px-4 py-2.5 sm:gap-4 sm:px-5 lg:px-5">
+          <Link href="/" className="flex shrink-0 items-center gap-2 font-display text-base font-bold text-primary transition-opacity hover:opacity-95 sm:gap-2.5 sm:text-lg">
             {/* Decorative — the wordmark beside it carries the name. */}
-            <Image src="/logo.png" alt="" width={256} height={240} priority className="h-10 w-auto" />
+            <Image src="/logo.png" alt="" width={256} height={240} priority className="h-9 w-auto sm:h-10" />
             <span>PRINT <span className="text-magenta">CIRCUIT</span></span>
           </Link>
 
@@ -200,8 +200,28 @@ export default function Navbar() {
         )}
       </header>
 
+      {/* Mobile scrollable pink navigation bar */}
+      <nav
+        aria-label="Mobile navigation"
+        className="flex items-center gap-1.5 overflow-x-auto border-b border-magenta/90 bg-magenta px-4 py-2 text-xs text-white md:hidden print:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {LINKS.map((l) => (
+          <Link
+            key={l.href}
+            href={l.href}
+            className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 font-medium transition-colors ${
+              isActive(l.href)
+                ? "bg-white text-magenta font-semibold shadow-2xs"
+                : "text-white/95 hover:bg-white/20 hover:text-white"
+            }`}
+          >
+            {l.label}
+          </Link>
+        ))}
+      </nav>
+
       <nav aria-label="Primary" className="hidden border-b border-magenta/90 bg-magenta text-white shadow-xs md:block print:hidden">
-        <div className="mx-auto flex max-w-[1220px] items-center justify-between gap-4 px-5 py-2 text-sm sm:px-8 lg:px-10">
+        <div className="mx-auto flex max-w-[1330px] items-center justify-between gap-4 px-4 py-2 text-sm sm:px-5 lg:px-5">
           <div className="flex flex-1 items-center justify-center gap-1 lg:gap-2">
             {LINKS.slice(0, 2).map((l) => (
               <Link key={l.href} href={l.href} className={linkClass(l.href)}>

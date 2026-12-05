@@ -33,13 +33,26 @@ test("top black bar is removed, nav bar is pink with hover styling, and home con
   const nav = page.getByRole("navigation", { name: "Primary" });
   await expect(nav).toHaveClass(/bg-magenta/);
 
-  // Equal centered horizontal spacing at 1440px desktop width
+  // Equal centered horizontal spacing at 1440px desktop width (~halved side margins)
   const containerMargins = await page
     .locator("main section[aria-labelledby='categories-heading']")
     .evaluate((el) => {
       const rect = el.getBoundingClientRect();
       return { left: Math.round(rect.left), right: Math.round(window.innerWidth - rect.right) };
     });
-  expect(containerMargins.left).toBeGreaterThan(60);
+  expect(containerMargins.left).toBeGreaterThanOrEqual(40);
+  expect(containerMargins.left).toBeLessThanOrEqual(70);
   expect(Math.abs(containerMargins.left - containerMargins.right)).toBeLessThanOrEqual(2);
+});
+
+test("phone viewports show pink mobile nav strip with zero horizontal overflow", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const route of ["/", "/shop", "/quote", "/contact"]) {
+    await page.goto(route);
+    await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(overflow, `overflow on ${route}`).toBe(false);
+  }
 });

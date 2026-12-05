@@ -15,7 +15,7 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(#e5e2da_1px,transparent_1px)] bg-[size:24px_24px] opacity-40"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1220px] px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
+      <div className="relative z-10 mx-auto w-full max-w-[1330px] px-4 py-6 sm:px-5 sm:py-8 lg:px-5 lg:py-9">
         {/* Our Services / Quick Category Tabs */}
         <div className="mb-7 flex flex-wrap items-center gap-2">
           <span className="mr-1 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-primary">

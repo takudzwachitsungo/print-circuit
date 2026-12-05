@@ -20,7 +20,7 @@ const QUOTES = [
 
 export default function Testimonials() {
   return (
-    <section aria-label="What our clients say" className="mx-auto w-full max-w-[1220px] px-5 py-12 sm:px-8 lg:px-10">
+    <section aria-label="What our clients say" className="mx-auto w-full max-w-[1330px] px-4 py-6 sm:px-5 sm:py-8 lg:px-5">
       <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted">Client words</p>
       <ul className="mt-8 grid gap-4 md:grid-cols-3">
         {QUOTES.map((q) => (

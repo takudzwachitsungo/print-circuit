@@ -20,7 +20,7 @@ const link = "text-sm text-surface/80 transition-colors hover:text-surface";
 export default function Footer() {
   return (
     <footer className="mt-auto bg-ink text-surface print:hidden">
-      <div className="mx-auto grid max-w-[1220px] gap-10 px-5 py-14 sm:px-8 lg:px-10 md:grid-cols-2 lg:grid-cols-5">
+      <div className="mx-auto grid max-w-[1330px] gap-8 px-4 py-10 sm:gap-10 sm:px-5 sm:py-12 lg:px-5 md:grid-cols-2 lg:grid-cols-5">
         <div>
           <Link href="/" className="flex items-center gap-2.5 font-display text-lg font-semibold">
             <Image src="/logo.png" alt="" width={256} height={240} className="h-12 w-auto rounded-lg bg-surface p-1" />
@@ -108,7 +108,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-line bg-white text-primary">
-        <div className="mx-auto flex max-w-[1220px] flex-col items-center justify-between gap-4 px-5 py-4 text-xs text-muted sm:flex-row sm:px-8 lg:px-10 lg:pr-20">
+        <div className="mx-auto flex max-w-[1330px] flex-col items-center justify-between gap-3 px-4 py-4 text-xs text-muted sm:flex-row sm:px-5 lg:px-5 lg:pr-20">
           <p className="text-center sm:text-left">
             © {new Date().getFullYear()} {SITE.legalName}. All rights reserved.
           </p>

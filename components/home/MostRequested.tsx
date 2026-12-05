@@ -4,7 +4,7 @@ import { mostRequested } from "@/lib/products";
 
 export default function MostRequested() {
   return (
-    <section aria-labelledby="popular-heading" className="mx-auto w-full max-w-[1220px] px-5 py-12 sm:px-8 lg:px-10">
+    <section aria-labelledby="popular-heading" className="mx-auto w-full max-w-[1330px] px-4 py-6 sm:px-5 sm:py-8 lg:px-5">
       <SectionHeading
         id="popular-heading"
         label="Products"

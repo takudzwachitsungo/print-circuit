@@ -174,7 +174,7 @@ export default function QuoteWorkspace() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-[1220px] px-5 pb-16 pt-8 sm:px-8 sm:pb-20 lg:px-10">
+    <div className="mx-auto w-full max-w-[1330px] px-4 pb-8 pt-6 sm:px-5 sm:pb-10 lg:px-5">
       {/* 3-Step Progress Stepper */}
       <nav aria-label="Quotation steps" className="mb-8 print:hidden">
         <ol className="flex flex-wrap items-center gap-2.5 sm:gap-3">

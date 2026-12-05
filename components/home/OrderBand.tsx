@@ -7,7 +7,7 @@ import { SITE } from "@/lib/site";
 export default function OrderBand() {
   const { count, open } = useBasket();
   return (
-    <section aria-label="Place an order" className="mx-auto w-full max-w-[1220px] px-5 pb-16 pt-6 sm:px-8 sm:pb-20 sm:pt-8 lg:px-10">
+    <section aria-label="Place an order" className="mx-auto w-full max-w-[1330px] px-4 pb-8 pt-3 sm:px-5 sm:pb-10 sm:pt-4 lg:px-5">
       <div className="grid items-center gap-8 rounded-3xl border border-line bg-white p-8 shadow-sm sm:p-12 lg:grid-cols-2">
         <div>
           <h2 className="font-display text-3xl font-medium tracking-tight text-primary sm:text-5xl">

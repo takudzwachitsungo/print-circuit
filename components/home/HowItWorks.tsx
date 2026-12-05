@@ -7,7 +7,7 @@ const STEPS = [
 
 export default function HowItWorks() {
   return (
-    <section aria-label="How it works" className="mx-auto w-full max-w-[1220px] px-5 py-12 sm:px-8 lg:px-10">
+    <section aria-label="How it works" className="mx-auto w-full max-w-[1330px] px-4 py-6 sm:px-5 sm:py-8 lg:px-5">
       <div className="rounded-3xl border border-line bg-white p-8 shadow-2xs sm:p-12">
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted">How it works</p>
         <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">

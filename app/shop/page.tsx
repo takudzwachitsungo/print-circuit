@@ -68,7 +68,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
         aria-label="Shop Catalog"
         className="relative w-full border-b border-line bg-white"
       >
-        <div className="relative mx-auto w-full max-w-[1220px] px-5 pt-10 pb-12 sm:px-8 sm:pt-14 sm:pb-14 lg:px-10">
+        <div className="relative mx-auto w-full max-w-[1330px] px-4 pt-6 pb-8 sm:px-5 sm:pt-8 sm:pb-10 lg:px-5">
           {/* Top Eyebrow */}
           <div className="flex items-center gap-3">
             <span className="h-0.5 w-10 bg-magenta" />
@@ -133,7 +133,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
       </section>
 
       {/* Catalog Grid Section */}
-      <div className="mx-auto w-full max-w-[1220px] px-5 pb-16 pt-8 sm:px-8 sm:pb-20 lg:px-10">
+      <div className="mx-auto w-full max-w-[1330px] px-4 pb-8 pt-6 sm:px-5 sm:pb-10 lg:px-5">
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
           <p aria-live="polite">
             {totalPages > 1 ? (

@@ -34,9 +34,9 @@ const SECTIONS = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="w-full bg-white pb-20">
+    <main className="w-full bg-white pb-10">
       <section aria-label="Privacy Policy" className="border-b border-line bg-white">
-        <div className="mx-auto w-full max-w-[1220px] px-5 pt-10 pb-12 sm:px-8 sm:pt-14 sm:pb-14 lg:px-10">
+        <div className="mx-auto w-full max-w-[1330px] px-4 pt-6 pb-8 sm:px-5 sm:pt-8 sm:pb-10 lg:px-5">
           <div className="flex items-center gap-3">
             <span className="h-0.5 w-10 bg-magenta" />
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-magenta">

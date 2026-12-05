@@ -5,7 +5,7 @@ import { getCover } from "@/lib/gallery";
 
 export default function RecentWork() {
   return (
-    <section aria-labelledby="work-heading" className="mx-auto w-full max-w-[1220px] px-5 py-12 sm:px-8 lg:px-10">
+    <section aria-labelledby="work-heading" className="mx-auto w-full max-w-[1330px] px-4 py-6 sm:px-5 sm:py-8 lg:px-5">
       <SectionHeading
         id="work-heading"
         label="Portfolio"
