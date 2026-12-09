@@ -108,7 +108,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-line bg-white text-primary">
-        <div className="mx-auto flex max-w-[1330px] flex-col items-center justify-between gap-3 px-4 py-4 text-xs text-muted sm:flex-row sm:px-5 lg:px-5 lg:pr-20">
+        <div className="mx-auto flex max-w-[1330px] flex-col items-center justify-between gap-3 px-4 py-4 pb-20 text-xs text-muted sm:flex-row sm:px-5 sm:pb-4 lg:px-5 lg:pr-20">
           <p className="text-center sm:text-left">
             © {new Date().getFullYear()} {SITE.legalName}. All rights reserved.
           </p>

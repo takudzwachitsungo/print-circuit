@@ -248,7 +248,7 @@ export default function QuoteForm() {
           type="button"
           onClick={() => setStep((s) => Math.max(0, s - 1))}
           disabled={step === 0}
-          className="text-sm text-muted hover:text-primary disabled:opacity-40"
+          className="min-h-11 rounded-xl px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-primary active:scale-95 disabled:opacity-40"
         >
           ← Back
         </button>

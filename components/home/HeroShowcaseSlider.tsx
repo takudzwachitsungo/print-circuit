@@ -205,7 +205,7 @@ export default function HeroShowcaseSlider() {
               <div
                 key={slide.id}
                 aria-hidden={i !== index}
-                className="relative aspect-[16/10] w-full shrink-0 sm:aspect-[16/9]"
+                className="relative aspect-[4/3] w-full shrink-0 sm:aspect-[16/9]"
               >
                 <Image
                   src={slide.image}
@@ -220,7 +220,7 @@ export default function HeroShowcaseSlider() {
                 {/* Editorial gradient overlay for legible headline & CTA */}
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/15 sm:bg-gradient-to-r sm:from-black/15 sm:via-black/30 sm:to-black/80"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/15 sm:bg-gradient-to-r sm:from-black/15 sm:via-black/30 sm:to-black/80"
                 />
 
                 {/* Top-left service badge */}
@@ -231,18 +231,18 @@ export default function HeroShowcaseSlider() {
                   </span>
                 </div>
 
-                {/* Slide overlay headline + CTA positioned like promo banner */}
-                <div className="absolute inset-x-4 bottom-4 z-10 flex flex-col items-start justify-end text-left sm:inset-y-6 sm:left-auto sm:right-10 sm:max-w-[54%] sm:items-end sm:justify-center sm:text-right">
-                  <p className="font-display text-xl font-extrabold uppercase leading-tight tracking-tight text-white drop-shadow sm:text-2xl lg:text-3xl">
+                {/* Slide overlay headline + CTA positioned clear of side arrow buttons */}
+                <div className="absolute inset-x-12 bottom-3.5 z-10 flex flex-col items-center justify-end text-center sm:inset-y-6 sm:left-auto sm:right-12 sm:max-w-[54%] sm:items-end sm:justify-center sm:text-right">
+                  <p className="font-display text-lg font-extrabold uppercase leading-tight tracking-tight text-white drop-shadow sm:text-2xl lg:text-3xl">
                     {slide.title}
                   </p>
-                  <p className="mt-1 font-serif text-sm italic text-white/95 drop-shadow sm:mt-1.5 sm:text-lg">
+                  <p className="mt-1 font-serif text-xs italic text-white/95 drop-shadow sm:mt-1.5 sm:text-lg">
                     {slide.tagline}
                   </p>
                   <Link
                     href={slide.href}
                     tabIndex={i === index ? 0 : -1}
-                    className="mt-3 inline-flex items-center gap-2 rounded-full bg-magenta px-4 py-2 text-xs font-bold uppercase tracking-wide text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-white hover:text-magenta sm:mt-4 sm:px-5 sm:py-2.5 sm:text-sm"
+                    className="mt-2.5 inline-flex min-h-10 items-center gap-2 rounded-full bg-magenta px-4 py-2 text-xs font-bold uppercase tracking-wide text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-white hover:text-magenta active:scale-95 sm:mt-4 sm:min-h-11 sm:px-5 sm:py-2.5 sm:text-sm"
                   >
                     <span>{slide.ctaLabel}</span>
                     <span aria-hidden>→</span>
@@ -281,7 +281,7 @@ export default function HeroShowcaseSlider() {
               onClick={() => setManualPause((p) => !p)}
               aria-label={manualPause ? "Resume slideshow" : "Pause slideshow"}
               title={manualPause ? "Play" : "Pause"}
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line bg-base text-xs font-bold text-primary transition-colors hover:border-magenta hover:text-magenta"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-line bg-base text-xs font-bold text-primary transition-colors hover:border-magenta hover:text-magenta active:scale-95"
             >
               {manualPause ? "▶" : "❚❚"}
             </button>
@@ -321,7 +321,7 @@ export default function HeroShowcaseSlider() {
                 aria-label={`Show ${slide.title}`}
                 aria-current={isCurrent ? "true" : undefined}
                 onClick={() => setIndex(i)}
-                className={`shrink-0 snap-start whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium transition-all ${
+                className={`shrink-0 snap-start whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-all active:scale-95 ${
                   isCurrent
                     ? "bg-magenta text-white shadow-2xs"
                     : "border border-line bg-base text-primary hover:border-magenta hover:bg-tint-pink hover:text-magenta"

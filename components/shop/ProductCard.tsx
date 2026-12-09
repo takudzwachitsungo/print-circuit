@@ -36,7 +36,10 @@ export default function ProductCard({ product }: { product: Product }) {
         )}
       </div>
       <p className="mt-1 line-clamp-2 flex-1 text-sm text-muted">{product.blurb}</p>
-      <AddToQuoteButton slug={product.slug} className="mt-4 w-full" />
+      <AddToQuoteButton
+        slug={product.slug}
+        className="mt-4 w-full whitespace-nowrap px-2.5 text-xs sm:px-5 sm:text-sm"
+      />
     </article>
   );
 }
