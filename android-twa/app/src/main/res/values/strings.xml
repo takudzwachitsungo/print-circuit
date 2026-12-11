@@ -15,14 +15,6 @@
      limitations under the License.
 -->
 <resources>
-  
-    <string-array name="additional_trusted_origins">
-    
-      <item>https://https://printcircuit.co.zw</item>
-    
-    </string-array>
-  
-
   <!--
     The "fullscreen" and "fullscreen-sticky" TWA manifest values correspond to "immersive" and "sticky-immersive"
     AndroidManifest values.
@@ -43,14 +35,5 @@
             \"site\": \"https://www.printcircuit.co.zw\"
         }
     }]
-    
-      ,[{
-          \"relation\": [\"delegate_permission/common.handle_all_urls\"],
-          \"target\": {
-              \"namespace\": \"web\",
-              \"site\": \"https://https://printcircuit.co.zw\"
-          }
-      }]        
-    
   </string>  
 </resources>

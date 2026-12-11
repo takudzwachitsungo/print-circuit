@@ -20,8 +20,8 @@
     "path": "../play-store/printcircuit-release.keystore",
     "alias": "printcircuit"
   },
-  "appVersionName": "1.0.0",
-  "appVersionCode": 1,
+  "appVersionName": "1.0.1",
+  "appVersionCode": 2,
   "shortcuts": [
     {
       "name": "Browse Shop",
@@ -53,11 +53,13 @@
     {
       "name": "upload-key",
       "value": "81:D3:23:01:45:94:D3:B6:C3:2F:75:A8:41:39:A9:5A:7C:E2:0D:1B:6F:F3:53:AD:C0:68:37:3C:FC:DB:D8:0B"
+    },
+    {
+      "name": "play-app-signing",
+      "value": "5C:8A:0E:13:4C:ED:6B:04:53:38:B9:B1:0D:D7:3C:A1:48:CF:FB:B8:A1:73:B8:A0:6D:A9:40:ED:4B:5E:2D:37"
     }
   ],
-  "additionalTrustedOrigins": [
-    "https://printcircuit.co.zw"
-  ],
+  "additionalTrustedOrigins": [],
   "retainedBundles": [],
   "appVersion": "1.0.0"
 }
